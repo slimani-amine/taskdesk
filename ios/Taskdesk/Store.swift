@@ -234,6 +234,7 @@ final class Store: ObservableObject {
         me = nil; people = [:]
         loaded = false
         fetched = false
+        AgentText.resetAll()
         if timer != nil { stream.restart(api) }
         Task { await loadMe(); await refresh(); if !p.isDemo { await Push.shared.send() } }
     }
@@ -250,6 +251,7 @@ final class Store: ObservableObject {
         PwShared.clear()  // the vaults as last seen, waiting saves and the extension's server go with the pairing
         pairing = nil
         stream.stop()
+        AgentText.resetAll()
         server = []; local = [:]; tasks = []; resetList(); listAt = nil; fullAt = nil; ListCache.clear()
         me = nil; people = [:]
     }
